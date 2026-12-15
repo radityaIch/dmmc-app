@@ -42,11 +42,35 @@ export const MAIMAI_LOCATIONS: MaimaiLocation[] = [
         },
     },
     {
-        id: "timezone-level21",
-        name: "Timezone Level 21",
-        address: "Level 21 Mall, Denpasar",
+        id: "timezone-icon21",
+        name: "Timezone Icon 21",
+        address: "Icon 21 Mall, Denpasar",
         googleMapURL:
             "https://www.google.com/maps/search/?api=1&query=TIMEZONE+LEVEL+21",
+        theme: {
+            border: "border-lime-200/35",
+            bg: "bg-[linear-gradient(180deg,rgba(213,255,99,0.2),rgba(30,36,8,0.9))]",
+            ring: "ring-lime-100/20",
+        },
+    },
+    {
+        id: "men-tinggen-private-server",
+        name: "Men Tinggen Private Server",
+        address: "Jl. Hayam Wuruk, Kota Denpasar",
+        googleMapURL:
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        theme: {
+            border: "border-lime-200/35",
+            bg: "bg-[linear-gradient(180deg,rgba(213,255,99,0.2),rgba(30,36,8,0.9))]",
+            ring: "ring-lime-100/20",
+        },
+    },
+    {
+        id: "cpcm-uluwatu",
+        name: "CPCM Uluwatu",
+        address: "Jalan Raya Uluwatu, Bali",
+        googleMapURL:
+            "https://www.youtube.com/watch?v=KL3z-VFNNa8",
         theme: {
             border: "border-lime-200/35",
             bg: "bg-[linear-gradient(180deg,rgba(213,255,99,0.2),rgba(30,36,8,0.9))]",

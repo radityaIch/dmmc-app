@@ -10,6 +10,7 @@ const tracks = [
   { title: "Shikairo Days", video: "bpdgCJMY3Ws", lang: "en" },
   { title: "Psylent Crazy Night", video: "wIFs4EUjytY", lang: "en" },
   { title: "JINGLE DEATH", video: "PFjk2mR3UUc", lang: "en" },
+  { title: "Flowers & Snow & Drum'nBass", video: "KL3z-VFNNa8", lang: "ja" },
 ];
 
 export function ChristmasTrackList() {
