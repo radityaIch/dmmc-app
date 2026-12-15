@@ -20,13 +20,13 @@ export default function AuthPage() {
                     <SectionHeader color="blue" className="mb-0 flex-1">Sign In</SectionHeader>
                     <Link
                         href="/"
-                        className="shrink-0 rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-3 py-1 text-xs font-semibold text-[#2f2461]/70 hover:bg-[#2f2461]/10 hover:text-[#2f2461]"
+                        className="shrink-0 rounded-full border border-pine/20 bg-pine/5 px-3 py-1 text-xs font-semibold text-pine/70 hover:bg-pine/10 hover:text-pine"
                     >
                         Back
                     </Link>
                 </div>
 
-                <p className="mb-6 text-center text-sm font-medium leading-6 text-[#2f2461]/70">
+                <p className="mb-6 text-center text-sm font-medium leading-6 text-pine/70">
                     Sign in with WhatsApp to continue.
                 </p>
 

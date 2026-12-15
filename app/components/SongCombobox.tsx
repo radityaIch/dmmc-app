@@ -134,7 +134,7 @@ export function SongCombobox({
             }
           }}
           className={
-            "w-full rounded-lg border border-[#2f2461]/20 bg-white/80 px-3 py-2 pr-9 text-sm text-[#2f2461] outline-none placeholder:text-[#2f2461]/30 ring-1 ring-transparent focus:ring-[#ff4fd8]/40 " +
+            "w-full rounded-lg border border-pine/20 bg-white/80 px-3 py-2 pr-9 text-sm text-pine outline-none placeholder:text-pine/30 ring-1 ring-transparent focus:ring-berry/40 " +
             (disabled ? "opacity-60" : "")
           }
         />
@@ -151,16 +151,16 @@ export function SongCombobox({
               window.setTimeout(() => inputRef.current?.focus(), 0);
             }
           }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-[#2f2461]/15 bg-[#2f2461]/5 px-2 py-1 text-[10px] font-black tracking-widest text-[#2f2461]/60 hover:bg-[#2f2461]/10"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-pine/15 bg-pine/5 px-2 py-1 text-[10px] font-black tracking-widest text-pine/60 hover:bg-pine/10"
         >
           {open ? "×" : "▾"}
         </button>
       </div>
 
       {open ? (
-        <div className="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-xl border border-[#2f2461]/10 bg-white p-1 shadow-[0_4px_24px_rgba(47,36,97,0.12)]">
+        <div className="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-xl border border-pine/10 bg-white p-1 shadow-[0_4px_24px_rgba(47,36,97,0.12)]">
           {filtered.length === 0 ? (
-            <div className="px-3 py-2 text-xs font-semibold text-[#2f2461]/50">No results</div>
+            <div className="px-3 py-2 text-xs font-semibold text-pine/50">No results</div>
           ) : (
             filtered.slice(0, 160).map((o, idx) => (
               <button
@@ -171,13 +171,13 @@ export function SongCombobox({
                 className={
                   "w-full rounded-lg px-3 py-2 text-left text-sm font-semibold transition " +
                   (idx === activeIndex
-                    ? "bg-[#ff4fd8]/10 text-[#2f2461] ring-1 ring-[#ff4fd8]/20"
-                    : "text-[#2f2461]/80 hover:bg-[#2f2461]/5")
+                    ? "bg-berry/10 text-pine ring-1 ring-berry/20"
+                    : "text-pine/80 hover:bg-pine/5")
                 }
               >
                 <div className="truncate">{o.label}</div>
                 {o.subLabel ? (
-                  <div className="mt-0.5 truncate text-xs font-semibold text-[#2f2461]/50">
+                  <div className="mt-0.5 truncate text-xs font-semibold text-pine/50">
                     {o.subLabel}
                   </div>
                 ) : null}

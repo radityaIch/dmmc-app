@@ -1,3 +1,8 @@
-import { handler } from "@/app/lib/auth/server";
+import { authServer } from "@/app/lib/auth/server";
 
-export const { GET, POST } = handler;
+async function handle(request: Request) {
+    if (!authServer) return Response.json({ message: "Sign-in is unavailable." }, { status: 503 });
+    return request.method === "GET" ? authServer.handler.GET(request) : authServer.handler.POST(request);
+}
+
+export { handle as GET, handle as POST };

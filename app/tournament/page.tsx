@@ -1,11 +1,9 @@
 "use client";
 
+import { EditionPage, EditionTitle } from "../components/EditionPage";
 import { useEffect, useMemo, useState } from "react";
 
 import { GlowButton } from "../components/GlowButton";
-import { PageCard } from "../components/PageCard";
-import { PageWrapper } from "../components/PageWrapper";
-import { SectionHeader } from "../components/SectionHeader";
 import { SongCombobox } from "../components/SongCombobox";
 import { db, type TournamentStateRecord } from "../lib/db";
 import type { MaimaiSong } from "../lib/maimai";
@@ -404,37 +402,26 @@ export default function TournamentPage() {
   }, [bracket, players]);
 
   return (
-    <PageWrapper className="max-w-6xl">
+    <EditionPage>
       {/* Page Header */}
-      <PageCard color="pink">
-        <div className="mb-4 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ff4fd8]/30 bg-[#ff4fd8]/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#2f2461]/70">
-            <span className="h-2 w-2 rounded-full bg-[#ff4fd8] shadow-[0_0_16px_rgba(255,79,216,0.55)]" />
-            TOURNAMENT MODE — BRACKET
-          </div>
-        </div>
-        <SectionHeader color="pink">{name}</SectionHeader>
-        <p className="text-center text-sm font-medium leading-6 text-[#2f2461]/70 max-w-3xl mx-auto">
-          Single-elimination bracket (customizable). Add players, generate bracket, then report match winners.
-        </p>
-      </PageCard>
+      <EditionTitle description="Set up the roster, generate a single-elimination bracket, and report each match winner.">{name || "Tournament"}</EditionTitle>
 
-      <div className="flex flex-col gap-6">
+      <div className="bracket-desk">
         {/* Setup Panel */}
-        <PageCard color="blue">
-          <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">SETUP</div>
+        <section className="edition-work">
+          <h2 className="section-name">Roster</h2>
 
           <label className="mt-4 block">
-            <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">TOURNAMENT NAME</span>
+            <span className="text-xs font-bold tracking-widest text-pine/60">TOURNAMENT NAME</span>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+              className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
             />
           </label>
 
           <div className="mt-5">
-            <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">PLAYERS</div>
+            <div className="text-xs font-bold tracking-widest text-pine/60">PLAYERS</div>
             <div className="mt-3 space-y-2">
               {players.map((p) => (
                 <div key={p.id} className="flex items-center gap-2">
@@ -445,12 +432,12 @@ export default function TournamentPage() {
                         prev.map((x) => (x.id === p.id ? { ...x, name: e.target.value } : x)),
                       )
                     }
-                    className="w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                    className="w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                   />
                   <button
                     type="button"
                     onClick={() => setPlayers((prev) => prev.filter((x) => x.id !== p.id))}
-                    className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-3 py-2 text-xs font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+                    className="rounded-full border border-pine/20 bg-pine/5 px-3 py-2 text-xs font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
                   >
                     Del
                   </button>
@@ -464,7 +451,7 @@ export default function TournamentPage() {
                 onClick={() =>
                   setPlayers((prev) => [...prev, { id: newId("p"), name: `Player ${prev.length + 1}` }])
                 }
-                className="flex-1 rounded-full border border-[#ff4fd8]/30 bg-[#ff4fd8]/5 px-6 py-3 text-sm font-semibold text-[#2f2461] hover:bg-[#ff4fd8]/10"
+                className="flex-1 rounded-full border border-berry/30 bg-berry/5 px-6 py-3 text-sm font-semibold text-pine hover:bg-berry/10"
               >
                 Add Player
               </button>
@@ -473,7 +460,7 @@ export default function TournamentPage() {
                 onClick={() => {
                   setBracket(null);
                 }}
-                className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-6 py-3 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+                className="rounded-full border border-pine/20 bg-pine/5 px-6 py-3 text-sm font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
               >
                 Reset
               </button>
@@ -483,7 +470,7 @@ export default function TournamentPage() {
               <button
                 type="button"
                 onClick={createBracket}
-                className="w-full rounded-full text-white bg-[linear-gradient(180deg,#ff4fd8,#ff2fb1)] px-6 py-3 text-sm font-semibold shadow-[0_0_0_1px_rgba(255,79,216,0.55),0_0_24px_rgba(255,79,216,0.25)] hover:shadow-[0_0_0_1px_rgba(255,79,216,0.75),0_0_34px_rgba(255,79,216,0.45)]"
+                className="season-action cursor-pointer disabled:opacity-50 w-full"
               >
                 Generate Bracket
               </button>
@@ -495,14 +482,14 @@ export default function TournamentPage() {
               </GlowButton>
             </div>
           </div>
-        </PageCard>
+        </section>
 
         {/* Bracket Panel */}
-        <PageCard color="yellow" className="mb-12">
+        <section className="edition-work">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">BRACKET</div>
-              <div className="mt-1 text-sm font-semibold text-[#2f2461]/70">
+              <h2 className="section-name">Match bracket</h2>
+              <div className="mt-1 text-sm font-semibold text-pine/70">
                 {bracket ? "Live" : "Preview"}
               </div>
             </div>
@@ -517,17 +504,17 @@ export default function TournamentPage() {
             <div style={{ maxHeight: "70vh" }} className="overflow-auto pr-1">
               <div className="flex min-w-max items-start gap-6">
                 {rounds.map((r) => (
-                  <div key={r.round} className="w-96 shrink-0 space-y-4">
-                    <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">
+                  <div key={r.round} className="w-[min(22rem,75vw)] shrink-0 space-y-4">
+                    <div className="text-xs font-bold tracking-widest text-pine/60">
                       {roundName(r.round)}
                     </div>
 
                     {r.matches.map((m) => (
                       <div
                         key={m.id}
-                        className="rounded-2xl border border-[#2f2461]/10 bg-white/80 p-5 ring-1 ring-[#2f2461]/5"
+                        className="border-t-2 border-fir/50 py-4"
                       >
-                        <div className="text-xs font-semibold text-[#2f2461]/55">
+                        <div className="text-xs font-semibold text-pine/55">
                           Match {m.index + 1}
                         </div>
 
@@ -539,14 +526,14 @@ export default function TournamentPage() {
                             className={
                               "rounded-xl border px-3 py-2 text-left text-sm font-semibold ring-1 transition " +
                               (m.winnerId === m.p1?.id
-                                ? "border-emerald-400/25 bg-emerald-50 ring-emerald-300/20 text-[#2f2461]"
-                                : "border-[#2f2461]/15 bg-white/60 ring-[#2f2461]/5 text-[#2f2461]/80 hover:bg-[#ff4fd8]/8 hover:border-[#ff4fd8]/20")
+                                ? "border-emerald-400/25 bg-emerald-50 ring-emerald-300/20 text-pine"
+                                : "border-pine/15 bg-white/60 ring-pine/5 text-pine/80 hover:bg-berry/8 hover:border-berry/20")
                             }
                           >
                             <span className="flex items-center justify-between gap-3">
                               <span className="min-w-0 truncate">{m.p1?.name ?? "TBD"}</span>
                               {m.p1?.id ? (
-                                <span className="shrink-0 text-xs font-black tracking-widest text-[#2f2461]/55">
+                                <span className="shrink-0 text-xs font-black tracking-widest text-pine/55">
                                   {(() => {
                                     const t = totalsByMatch.get(m.id);
                                     if (t?.p1 == null) return "";
@@ -563,14 +550,14 @@ export default function TournamentPage() {
                             className={
                               "rounded-xl border px-3 py-2 text-left text-sm font-semibold ring-1 transition " +
                               (m.winnerId === m.p2?.id
-                                ? "border-emerald-400/25 bg-emerald-50 ring-emerald-300/20 text-[#2f2461]"
-                                : "border-[#2f2461]/15 bg-white/60 ring-[#2f2461]/5 text-[#2f2461]/80 hover:bg-[#ff4fd8]/8 hover:border-[#ff4fd8]/20")
+                                ? "border-emerald-400/25 bg-emerald-50 ring-emerald-300/20 text-pine"
+                                : "border-pine/15 bg-white/60 ring-pine/5 text-pine/80 hover:bg-berry/8 hover:border-berry/20")
                             }
                           >
                             <span className="flex items-center justify-between gap-3">
                               <span className="min-w-0 truncate">{m.p2?.name ?? "TBD"}</span>
                               {m.p2?.id ? (
-                                <span className="shrink-0 text-xs font-black tracking-widest text-[#2f2461]/55">
+                                <span className="shrink-0 text-xs font-black tracking-widest text-pine/55">
                                   {(() => {
                                     const t = totalsByMatch.get(m.id);
                                     if (t?.p2 == null) return "";
@@ -582,9 +569,9 @@ export default function TournamentPage() {
                           </button>
                         </div>
 
-                        <div className="mt-5 rounded-2xl border border-[#2f2461]/10 bg-[#2f2461]/5 p-4">
+                        <div className="mt-5 rounded-2xl border border-pine/10 bg-pine/5 p-4">
                           <div className="flex items-center justify-between gap-3">
-                            <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">
+                            <div className="text-xs font-bold tracking-widest text-pine/55">
                               SONGS
                             </div>
                             <div className="flex items-center gap-2">
@@ -596,7 +583,7 @@ export default function TournamentPage() {
                                     [m.id]: !(prev[m.id] ?? false),
                                   }))
                                 }
-                                className="rounded-full border border-[#2f2461]/20 bg-white/60 px-3 py-1 text-xs font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+                                className="rounded-full border border-pine/20 bg-white/60 px-3 py-1 text-xs font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
                               >
                                 {(songsOpenByMatch[m.id] ?? false) ? "Hide" : "Show"}
                               </button>
@@ -605,13 +592,13 @@ export default function TournamentPage() {
                                 <button
                                   type="button"
                                   onClick={() => importPickedSongsIntoMatch(m.id)}
-                                  className="rounded-full border border-[#ff4fd8]/30 bg-[#ff4fd8]/5 px-3 py-1 text-xs font-semibold text-[#2f2461] hover:bg-[#ff4fd8]/10"
+                                  className="rounded-full border border-berry/30 bg-berry/5 px-3 py-1 text-xs font-semibold text-pine hover:bg-berry/10"
                                 >
                                   Import Picked
                                 </button>
                               ) : null}
 
-                              <label className="flex items-center gap-2 text-xs font-semibold text-[#2f2461]/60">
+                              <label className="flex items-center gap-2 text-xs font-semibold text-pine/60">
                                 <span>Count</span>
                                 <select
                                   value={matchConfigs[m.id]?.songCount ?? 1}
@@ -628,7 +615,7 @@ export default function TournamentPage() {
                                       return { songCount, songs: songs.slice(0, songCount) };
                                     });
                                   }}
-                                  className="rounded-full border border-[#2f2461]/20 bg-white/80 px-3 py-1 text-xs font-semibold text-[#2f2461] outline-none"
+                                  className="rounded-full border border-pine/20 bg-white/80 px-3 py-1 text-xs font-semibold text-pine outline-none"
                                 >
                                   <option value={1}>1</option>
                                   <option value={2}>2</option>
@@ -646,11 +633,11 @@ export default function TournamentPage() {
                               }).map((_, idx) => (
                                 <div
                                   key={idx}
-                                  className="rounded-xl border border-[#2f2461]/10 bg-white/60 p-4 ring-1 ring-transparent focus-within:ring-[#ff4fd8]/30"
+                                  className="rounded-xl border border-pine/10 bg-white/60 p-4 ring-1 ring-transparent focus-within:ring-berry/30"
                                 >
                                   <div className="grid grid-cols-1 gap-3">
                                     <label className="block">
-                                      <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/55">
+                                      <div className="text-[10px] font-bold tracking-widest text-pine/55">
                                         Song {idx + 1}
                                       </div>
                                       <div className="mt-1">
@@ -680,7 +667,7 @@ export default function TournamentPage() {
 
                                     <div className="grid grid-cols-2 gap-2">
                                       <label className="block">
-                                        <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/55">
+                                        <div className="text-[10px] font-bold tracking-widest text-pine/55">
                                           P1
                                         </div>
                                         <input
@@ -715,12 +702,12 @@ export default function TournamentPage() {
                                               return { songCount, songs: songs.slice(0, songCount) };
                                             });
                                           }}
-                                          className="mt-1 w-full rounded-lg border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-sm text-[#2f2461] outline-none"
+                                          className="mt-1 w-full rounded-lg border border-pine/20 bg-white/80 px-3 py-2 text-sm text-pine outline-none"
                                           placeholder="0-101.0000"
                                         />
                                       </label>
                                       <label className="block">
-                                        <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/55">
+                                        <div className="text-[10px] font-bold tracking-widest text-pine/55">
                                           P2
                                         </div>
                                         <input
@@ -755,7 +742,7 @@ export default function TournamentPage() {
                                               return { songCount, songs: songs.slice(0, songCount) };
                                             });
                                           }}
-                                          className="mt-1 w-full rounded-lg border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-sm text-[#2f2461] outline-none"
+                                          className="mt-1 w-full rounded-lg border border-pine/20 bg-white/80 px-3 py-2 text-sm text-pine outline-none"
                                           placeholder="0-101.0000"
                                         />
                                       </label>
@@ -773,8 +760,8 @@ export default function TournamentPage() {
               </div>
             </div>
           </div>
-        </PageCard>
+        </section>
       </div>
-    </PageWrapper>
+    </EditionPage>
   );
 }

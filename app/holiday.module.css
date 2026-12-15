@@ -1,0 +1,346 @@
+.home {
+  background: #faf4e5;
+  color: #163d32;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.hero {
+  color: #fff5df;
+  background:
+    radial-gradient(ellipse at 75% 65%, #28604c 0, transparent 49%), #103c32;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: min(42%, 550px);
+  height: 170px;
+  background: url("/assets/images/holiday-ornaments.svg") top left / contain
+    no-repeat;
+  z-index: -1;
+}
+.hero::before {
+  left: 0;
+}
+.hero::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+.spread,
+.wrap {
+  width: min(1120px, calc(100% - 3rem));
+  margin: auto;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(4rem, 7vw, 7rem) 1rem 3.5rem;
+}
+.intro h1,
+.home h2,
+.home h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.intro h1 {
+  font-weight: 700;
+  font-size: clamp(4rem, 8vw, 6rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+.intro em {
+  color: #ffd293;
+  font-weight: 400;
+}
+.intro p {
+  max-width: 43ch;
+  margin: 1.6rem 0;
+  line-height: 1.65;
+}
+.cta,
+.player button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #b33940;
+  color: #fff8e9;
+  padding: 0.8rem 1.3rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.cta:hover,
+.player button:hover {
+  background: #962b32;
+  transform: translateY(-2px);
+}
+.globe {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 420px);
+  margin: auto;
+  cursor: pointer;
+  position: relative;
+  filter: drop-shadow(0 15px 14px #06251f60);
+}
+.glass {
+  display: grid;
+  place-items: end center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  width: 88%;
+  border-radius: 50%;
+  border: 3px solid #d0e3cb;
+  background:
+    radial-gradient(ellipse at 32% 23%, #f2ffedaa 0%, transparent 23%),
+    radial-gradient(
+      circle at 44% 37%,
+      #cdebd2,
+      #8ebfaf 57%,
+      #4b857b 76%,
+      #e3f6de 90%
+    );
+  box-shadow:
+    inset -8px -6px 16px #27574d66,
+    inset 5px 5px 12px #ffffff80;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 42% -3% 0;
+  background: url("/assets/images/christmas-postcard.svg") center bottom/cover
+    no-repeat;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  border-left: 5px solid #fff9;
+  transform: rotate(42deg);
+  clip-path: inset(0 80% 43% 0);
+}
+.glass img {
+  width: 79%;
+  height: auto;
+  position: relative;
+  bottom: 4%;
+  filter: drop-shadow(0 4px 1px #55756566);
+}
+.glass canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.base {
+  position: relative;
+  margin-top: -11%;
+  padding: 3% 0;
+  width: 66%;
+  background: linear-gradient(#df6861, #a82e37 18%, #822b32 75%, #b94545 80%);
+  clip-path: polygon(5% 0, 95% 0, 100% 85%, 98% 100%, 2% 100%, 0 85%);
+  border-block: 3px solid #d5ab60;
+  color: #fff1ca;
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  letter-spacing: 0.15em;
+  font-weight: 800;
+}
+.base b {
+  margin: 0 0.45rem;
+}
+@keyframes shake {
+  20% {
+    transform: rotate(-4deg);
+  }
+  48% {
+    transform: rotate(3deg);
+  }
+  72% {
+    transform: rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shaken {
+    transform-origin: 50% 96%;
+    animation: shake 0.62s ease-out;
+  }
+}
+.tape {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 8%;
+  padding: clamp(3rem, 6vw, 6rem) 1rem;
+  align-items: center;
+  border-bottom: 2px solid #c6c7af;
+}
+.sleeve {
+  position: relative;
+}
+.sleeve img {
+  width: 4.5rem;
+  height: auto;
+  margin-bottom: 0.8rem;
+}
+.home h2,
+.holiday-footer h2 {
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.home h2 em {
+  color: #a6333d;
+}
+.sleeve p,
+.community > p {
+  max-width: 43ch;
+  margin: 1rem 0;
+  line-height: 1.65;
+}
+.tape ol {
+  border-top: 2px solid #34564b;
+}
+.tape li button {
+  width: 100%; text-align: left; cursor: pointer;
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.9rem;
+  border-bottom: 1px solid #b7bda8;
+  transition: background 0.16s;
+  padding: 0.5rem;
+}
+.tape li small {
+  color: #984045;
+  font-variant-numeric: tabular-nums;
+}
+.tape strong {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+}
+.tape li span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #17483c;
+  color: #fff5dd;
+  font-size: 0.72rem;
+}
+.tape li button:hover,
+.locations a:hover {
+  background: #efe6cd;
+}
+.community {
+  padding: 4rem 1rem 5rem;
+}
+.community h3 {
+  font-size: 1.8rem;
+  margin: 2.8rem 0 0.9rem;
+}
+.links,
+.locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.links a {
+  color: #92343a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0.55rem 0;
+  font-weight: 650;
+}
+.locations a {
+  flex: 1 1 12rem;
+  border-top: 2px solid #668778;
+  padding: 1rem 0.25rem;
+}
+.locations small {
+  display: block;
+  margin-top: 0.4rem;
+}
+.community :global(.grid) + .links {
+  margin-top: 1rem;
+}
+.player {
+  position: fixed;
+  z-index: 40;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.player button {
+  border: 2px solid #f6d999;
+  box-shadow: 0 5px 16px #163b3344;
+  cursor: pointer;
+}
+.player p {
+  background: #fff8e9;
+  color: #813139;
+  padding: 0.6rem;
+}
+.home :is(a, button):focus-visible {
+  outline: 3px solid #d59626;
+  outline-offset: 4px;
+}
+.home h2[id] {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 700px) {
+  .spread,
+  .wrap {
+    width: calc(100% - 2.5rem);
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    padding: 4.75rem 0 1.8rem;
+    gap: 1.75rem;
+  }
+  .intro h1 {
+    font-size: clamp(3.7rem, 14vw, 5.2rem);
+  }
+  .intro p {
+    margin: 1rem 0;
+  }
+  .globe {
+    width: min(76%, 310px);
+  }
+  .tape {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 2.5rem 0;
+  }
+  .sleeve img {
+    float: right;
+    width: 3.5rem;
+  }
+  .community {
+    padding: 2.5rem 0 4rem;
+  }
+  .hero::before,
+  .hero::after {
+    width: 55%;
+  }
+  .locations {
+    gap: 0.25rem;
+  }
+}
+.videoDialog { margin:auto; padding:0; border:0; width:min(48rem,94vw); max-height:90dvh; overflow:auto; color:#163d32; background:#faf4e5; border-radius:1rem; }
+.videoDialog::backdrop { background:rgb(4 25 20 / .86); }
+.videoDialog>div { padding:clamp(1rem,3vw,2rem); }
+.videoDialog header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+.videoDialog h3 { font-size:clamp(1.2rem,4vw,2rem); }
+.videoDialog button,.videoDialog a { padding:.65rem .9rem; border-radius:.5rem; font-weight:650; }
+.videoDialog button { cursor:pointer; background:#17483c; color:white; }
+.videoDialog iframe { display:block; width:100%; aspect-ratio:16 / 9; border:0; background:#102e29; }
+.videoDialog a { display:inline-block; color:#95343d; text-decoration:underline; margin-top:.5rem; }

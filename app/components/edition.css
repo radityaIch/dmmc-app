@@ -1,0 +1,200 @@
+.edition {
+  background: #fbf5e7;
+  color: #173e32;
+  min-height: 70svh;
+  padding: clamp(2rem, 5vw, 5rem) max(1.1rem, 4vw) 5rem;
+}
+.edition-inner {
+  max-width: 74rem;
+  margin: auto;
+  min-width: 0;
+}
+.edition-title {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: clamp(1rem, 5vw, 5rem);
+  padding: 0 0 clamp(1.6rem, 4vw, 3rem);
+  border-bottom: 3px double #987f50;
+  margin-bottom: 2rem;
+}
+.edition h1,
+.edition .display-heading {
+  font:
+    700 clamp(2.7rem, 6vw, 5.6rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.edition-title p,
+.edition-story p,
+.guide-row p {
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.edition-title p {
+  color: #486154;
+}
+.edition :focus-visible {
+  outline: 3px solid #ac7829;
+  outline-offset: 2px;
+}
+.edition .section-name {
+  font:
+    700 clamp(1.65rem, 3vw, 2.4rem)/1.1 Georgia,
+    serif;
+  color: #863440;
+  margin: 0 0 1rem;
+}
+.edition-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 7%;
+  align-items: center;
+}
+.edition-story h1 {
+  margin-bottom: 1.6rem;
+}
+.edition-story p {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+.edition-portrait {
+  background: #194a3d url("/assets/images/holiday-ornaments.svg") top
+    center/100% auto no-repeat;
+  padding: 3.5rem 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  border-radius: 50% 50% 0 0;
+}
+.edition-portrait img {
+  max-height: 22rem;
+  width: auto;
+  object-fit: contain;
+}
+.edition-notice {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  border-top: 2px solid #8d9e85;
+  padding-top: 2rem;
+}
+.guide-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(8rem, 16rem) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 2rem 0;
+  align-items: center;
+  border-bottom: 1px solid #b7bba4;
+}
+.guide-row > span {
+  align-self: start;
+  font:
+    italic 1.8rem Georgia,
+    serif;
+  color: #8d3940;
+}
+.guide-row img {
+  width: 100%;
+  height: auto;
+}
+.guide-row small {
+  color: #695532;
+}
+.guide-row h2 {
+  margin: 0.35rem 0 0.65rem;
+}
+.edition-work {
+  min-width: 0;
+  border-top: 2px solid #365748;
+  padding-top: 1rem;
+}
+.bracket-desk {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+}
+.song-register {
+  display: grid;
+  margin-top: 1rem;
+  border-top: 1px solid #a6ad95;
+}
+.song-register > button {
+  width: 100%;
+  padding: 0.85rem 0.35rem;
+  border-bottom: 1px solid #bdc2ae;
+  cursor: pointer;
+  text-align: left;
+}
+.song-register > button:hover {
+  background: #eee6d1;
+}
+.agenda-tools {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.agenda-tools button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid #babfa9;
+  cursor: pointer;
+}
+.agenda-tools [aria-pressed="true"] {
+  border-color: #95363c;
+  color: #843037;
+  font-weight: 700;
+}
+.agenda-line {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid #bdc2ae;
+}
+.agenda-line time {
+  color: #81363d;
+  font-weight: 650;
+}
+.agenda-line strong {
+  display: block;
+  font:
+    700 1.5rem Georgia,
+    serif;
+}
+.agenda-line:hover strong {
+  text-decoration: underline;
+}
+.agenda-line small {
+  display: block;
+  margin-top: 0.4rem;
+}
+@media (max-width: 760px) {
+  .edition-title,
+  .edition-story,
+  .edition-notice,
+  .bracket-desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .edition-portrait {
+    max-width: 22rem;
+    margin: auto;
+    width: 90%;
+  }
+  .guide-row {
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+  }
+  .guide-row img {
+    max-width: 11rem;
+  }
+  .guide-row article {
+    grid-column: 2;
+  }
+  .agenda-line {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

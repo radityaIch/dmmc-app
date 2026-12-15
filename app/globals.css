@@ -1,33 +1,20 @@
 @import "tailwindcss";
 
-:root {
-  --background: #17061f;
-  --foreground: #e8e8ff;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #103c32;
+  --color-foreground: #fff5df;
+  --color-pine: #153d32;
+  --color-berry: #94323e;
+  --color-fir: #326b54;
+  --color-brass: #856421;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #17061f;
-    --foreground: #e8e8ff;
-  }
-}
-
 body {
-  background:
-    radial-gradient(circle at 18% 0%, rgba(255, 79, 216, 0.24), transparent 32%),
-    radial-gradient(circle at 90% 10%, rgba(57, 183, 255, 0.2), transparent 34%),
-    var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #103c32;
+  color: #fff5df;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
-
 @keyframes floaty {
   0% {
     transform: translate3d(0, 0, 0);
@@ -74,3 +61,191 @@ body {
     transform: translate3d(0, 0, 0);
   }
 }
+
+.holiday-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0c3029;
+  color: #fff5dd;
+  border-bottom: 1px solid #70917b;
+}
+.holiday-nav,
+.holiday-footer-inner,
+.holiday-credits {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: auto;
+}
+.holiday-nav,
+.holiday-brand,
+.holiday-desktop,
+.holiday-actions {
+  display: flex;
+  align-items: center;
+}
+.holiday-nav {
+  justify-content: space-between;
+  min-height: 4.6rem;
+  gap: 1rem;
+}
+.holiday-brand {
+  gap: 0.5rem;
+  line-height: 1;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+.holiday-brand img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  background: #fff5df;
+  border-radius: 50%;
+}
+.holiday-brand small {
+  display: block;
+  margin-top: 0.32rem;
+  font-size: 0.66rem;
+  font-weight: 550;
+  color: #d5e3ce;
+}
+.holiday-desktop,
+.holiday-actions {
+  gap: clamp(0.6rem, 1.4vw, 1.4rem);
+}
+.holiday-desktop a,
+.holiday-actions {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.holiday-desktop a:hover,
+.holiday-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.holiday-join,
+.holiday-menu {
+  border: 1px solid #acc4ad;
+  border-radius: 2rem;
+  padding: 0.65rem 1rem;
+}
+.holiday-menu {
+  display: none;
+}
+.holiday-join:hover,
+.holiday-menu:hover {
+  background: #295347;
+}
+.holiday-footer {
+  background: #0c3029;
+  color: #fff4dc;
+  padding: 3.5rem 0 5.5rem;
+}
+.holiday-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+.holiday-footer-inner h2 {
+  font:
+    700 clamp(2.5rem, 5vw, 4rem)/0.98 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.holiday-footer-inner em {
+  color: #f3c789;
+}
+.holiday-footer-inner p {
+  margin-top: 1rem;
+}
+.holiday-footer-inner nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem 2rem;
+  align-content: center;
+}
+.holiday-credits {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  border-top: 1px solid #6c8874;
+  padding-top: 1rem;
+  color: #d6e2cc;
+  font-size: 0.8rem;
+}
+.holiday-header :focus-visible,
+.holiday-footer :focus-visible {
+  outline: 3px solid #f3c789;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .holiday-desktop {
+    display: none;
+  }
+  .holiday-menu {
+    display: block;
+    cursor: pointer;
+  }
+}
+@media (max-width: 700px) {
+  .holiday-footer-inner {
+    flex-direction: column;
+  }
+  .holiday-actions > .holiday-join,
+  .holiday-actions > button:not(.holiday-menu) {
+    display: none;
+  }
+  .holiday-nav {
+    min-height: 4rem;
+  }
+  .holiday-credits {
+    flex-direction: column;
+  }
+}
+.holiday-drawer {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .holiday-drawer {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    max-height: 75dvh;
+    overflow: auto;
+    background: #113d32;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1rem;
+    gap: 0.4rem;
+    box-shadow: 0 12px 20px #15362c33;
+  }
+  .holiday-drawer a {
+    padding: 0.8rem;
+    border-bottom: 1px solid #517263;
+  }
+}
+
+/* Interior pages share the paper and ink of the Christmas mixtape sleeve. */
+body:has(.season-pages) {
+  background: url('/assets/images/holiday-ornaments.svg') left top 4.5rem / min(28rem, 55vw) auto no-repeat, #103c32;
+}
+.season-pages { min-height:60svh; }
+.season-panel {
+  border-radius:.9rem;
+  border:1px solid #d9cba6;
+  background:#fcf7ea;
+  padding:clamp(1.2rem,3vw,2.75rem);
+  box-shadow:0 8px 24px #06291c22;
+  color:#153d32;
+}
+.season-heading { margin-bottom:1.35rem; text-align:center; }
+.season-heading h2 { font:700 clamp(1.65rem,3.6vw,2.8rem)/1.08 Georgia,serif; letter-spacing:-.03em; text-wrap:balance; }
+.season-heading p { margin:.75rem auto 0; max-width:64ch; color:#486252; line-height:1.6; }
+.season-heading[data-accent='pink'] h2 { color:#832e38; }
+.season-action { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.75rem 1.4rem; border-radius:2rem; background:#235740; color:#fff6e1; font-weight:700; transition:background .16s; }
+.season-action[data-variant='pink'] { background:#94323e; }
+.season-action[data-variant='gold'] { background:#705220; }
+.season-action:hover { background:#103c32; }
+.season-pages :is(input:not([type='checkbox']),select,textarea) { accent-color:#94323e; }
+.season-pages :focus-visible { outline:3px solid #ad7927; outline-offset:2px; }

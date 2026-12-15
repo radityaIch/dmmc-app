@@ -6,10 +6,10 @@ export function PageWrapper({
   className?: string;
 }) {
   return (
-    <div
-      className={`relative z-10 mx-auto w-full max-w-5xl px-4 py-8 flex flex-col gap-8${className ? " " + className : ""}`}
+    <main
+      className={`season-pages relative mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16 flex flex-col gap-6${className ? " " + className : ""}`}
     >
       {children}
-    </div>
+    </main>
   );
 }

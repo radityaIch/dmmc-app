@@ -68,11 +68,11 @@ export function CalendarGrid({
   const weekLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
-    <div className="rounded-2xl border border-[#ff4fd8]/20 bg-white/90 backdrop-blur-sm p-5 shadow-[0_2px_12px_rgba(255,79,216,0.08)]">
+    <div className="border-t-2 border-pine pt-4">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-bold tracking-widest text-[#2f2461]/50">CALENDAR</div>
-          <div className="mt-1 text-lg font-black tracking-tight text-[#2f2461]">
+          <div className="text-xs font-bold tracking-widest text-pine/50">CALENDAR</div>
+          <div className="mt-1 text-lg font-black tracking-tight text-pine">
             {monthTitle(focus)}
           </div>
         </div>
@@ -80,28 +80,28 @@ export function CalendarGrid({
           <button
             type="button"
             onClick={() => setMonthFocus((d) => addMonths(d, -1))}
-            className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-3 py-2 text-xs font-semibold text-[#2f2461]/75 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+            className="rounded-full border border-pine/20 bg-pine/5 px-3 py-2 text-xs font-semibold text-pine/75 hover:bg-berry/10 hover:text-pine"
           >
             Prev
           </button>
           <button
             type="button"
-            onClick={() => setMonthFocus(new Date(focusDate + "T00:00:00"))}
-            className="hidden rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-3 py-2 text-xs font-semibold text-[#2f2461]/65 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461] sm:block"
+            onClick={() => setMonthFocus(new Date())}
+            className="hidden rounded-full border border-pine/20 bg-pine/5 px-3 py-2 text-xs font-semibold text-pine/65 hover:bg-berry/10 hover:text-pine sm:block"
           >
             Today
           </button>
           <button
             type="button"
             onClick={() => setMonthFocus((d) => addMonths(d, 1))}
-            className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-3 py-2 text-xs font-semibold text-[#2f2461]/75 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+            className="rounded-full border border-pine/20 bg-pine/5 px-3 py-2 text-xs font-semibold text-pine/75 hover:bg-berry/10 hover:text-pine"
           >
             Next
           </button>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 gap-2 text-xs font-bold tracking-widest text-[#2f2461]/45">
+      <div className="mt-4 grid grid-cols-7 gap-px text-xs font-bold tracking-widest text-pine/45">
         {weekLabels.map((w) => (
           <div key={w} className="px-1">
             {w}
@@ -109,13 +109,13 @@ export function CalendarGrid({
         ))}
       </div>
 
-      <div className="mt-2 grid grid-cols-7 gap-2">
+      <div className="mt-2 grid grid-cols-7 gap-px">
         {cells.map((c, idx) => {
           if (!c.date) {
             return (
               <div
                 key={`empty-${idx}`}
-                className="h-[92px] rounded-xl border border-[#2f2461]/8 bg-[#2f2461]/3"
+                className="h-16 sm:h-[92px] border border-pine/8 bg-pine/3"
               />
             );
           }
@@ -127,16 +127,16 @@ export function CalendarGrid({
             <div
               key={key}
               className={
-                "relative h-[92px] overflow-hidden rounded-xl border p-2 ring-1 " +
+                "relative h-16 sm:h-[92px] overflow-hidden border p-1 sm:p-2 " +
                 (dayEvents.length > 0
-                  ? "border-[#ff4fd8]/25 bg-[#ff4fd8]/8 ring-[#ff4fd8]/15 shadow-[0_0_16px_rgba(255,79,216,0.10)]"
-                  : "border-[#2f2461]/10 bg-white/60 ring-[#2f2461]/5")
+                  ? "border-berry/25 bg-berry/8 ring-berry/15 shadow-[0_0_16px_rgba(149,52,61,0.10)]"
+                  : "border-pine/10 bg-white/60 ring-pine/5")
               }
             >
               <div className="flex items-start justify-between">
-                <div className="text-xs font-black text-[#2f2461]">{c.date.getDate()}</div>
+                <div className="text-xs font-black text-pine">{c.date.getDate()}</div>
                 {dayEvents.length > 0 ? (
-                  <div className="h-2 w-2 rounded-full bg-[#ff4fd8] shadow-[0_0_8px_rgba(255,79,216,0.5)]" />
+                  <div className="h-2 w-2 rounded-full bg-berry shadow-[0_0_8px_rgba(149,52,61,0.5)]" />
                 ) : null}
               </div>
 
@@ -145,7 +145,7 @@ export function CalendarGrid({
                   <Link
                     key={e._id}
                     href={`/events/${e._id}`}
-                    className="block w-full truncate rounded-md bg-[#ff4fd8]/15 px-2 py-1 text-left text-[11px] font-semibold text-[#2f2461] ring-1 ring-[#ff4fd8]/20 transition hover:bg-[#ff4fd8]/25"
+                    className="block w-full truncate rounded-md bg-berry/15 px-2 py-1 text-left text-[11px] font-semibold text-pine ring-1 ring-berry/20 transition hover:bg-berry/25"
                     title={`${eventTime(e)} — ${e.name}`}
                   >
                     {eventTime(e)} {e.name}

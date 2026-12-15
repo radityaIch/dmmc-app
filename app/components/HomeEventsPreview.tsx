@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { useQuery } from "@/app/lib/event-client";
 import { api } from "@/convex/_generated/api";
 import { EventCard } from "./EventCard";
 
@@ -14,8 +14,8 @@ export function HomeEventsPreview() {
 
     if (preview.length === 0) {
         return (
-            <div className="rounded-2xl border border-[#2f2461]/10 bg-[#2f2461]/5 p-8 text-center ring-1 ring-[#2f2461]/5">
-                <p className="text-sm text-[#2f2461]/50">No upcoming events yet.</p>
+            <div className="rounded-2xl border border-pine/10 bg-pine/5 p-8 text-center ring-1 ring-pine/5">
+                <p className="text-sm text-pine/50">No upcoming events yet.</p>
             </div>
         );
     }

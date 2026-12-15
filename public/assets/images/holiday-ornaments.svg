@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" fill="none">
+  <defs>
+    <g id="spark" fill="#ffe4a0"><path d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9Z"/></g>
+    <g id="twig" stroke="#88bd9b" stroke-width="2.4" stroke-linecap="round">
+      <path d="m0 0 60 13m-51-11 8-11m-8 11 5 12m7-9 7-13m-7 13 8 14m3-12 9-10m-9 10 6 12m6-9 8-9m-8 9 7 10"/>
+    </g>
+  </defs>
+  <path d="M-12-8Q95 81 213 10T489 0" stroke="#d8ba76" stroke-width="2"/>
+  <g stroke="#d8ba76"><path d="M76 33v24m74-25v42m251-76v51"/></g>
+  <g fill="#dabe7d"><rect x="71" y="55" width="10" height="8" rx="2"/><rect x="145" y="70" width="10" height="8" rx="2"/></g>
+  <circle cx="76" cy="78" r="18" fill="#db5459"/><path d="M60 73q16 11 33 0m-31 13q13 8 27 1" stroke="#ffe7b0" stroke-width="3"/>
+  <circle cx="150" cy="90" r="14" fill="#edcc83"/><path d="m150 79 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#aa493c"/>
+  <g transform="translate(401 48) rotate(18)" stroke-linecap="round" stroke-width="9"><path d="M0 53V0a11 11 0 0 1 22 0" stroke="#fff0c9"/><path d="M0 53V0a11 11 0 0 1 22 0" stroke="#c74547" stroke-dasharray="5 8"/></g>
+  <use href="#twig" transform="translate(14 11) rotate(16)"/><use href="#twig" transform="translate(180 25) rotate(-26)"/>
+  <use href="#spark" x="25" y="94"/><use href="#spark" x="208" y="71"/><use href="#spark" x="445" y="112"/>
+</svg>

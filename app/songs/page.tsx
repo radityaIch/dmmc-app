@@ -1,12 +1,10 @@
 "use client";
 
+import { EditionPage, EditionTitle } from "../components/EditionPage";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { DifficultyChip } from "../components/DifficultyChip";
 import { GlowButton } from "../components/GlowButton";
-import { PageCard } from "../components/PageCard";
-import { PageWrapper } from "../components/PageWrapper";
-import { SectionHeader } from "../components/SectionHeader";
 import { SongDetailModal } from "../components/SongDetailModal";
 import { db } from "../lib/db";
 import type { MaimaiRegions, MaimaiSong } from "../lib/maimai";
@@ -603,7 +601,7 @@ export default function SongsPage() {
   }
 
   return (
-    <PageWrapper className="max-w-6xl">
+    <EditionPage>
       <SongDetailModal
         open={!!selectedSong}
         song={selectedSong}
@@ -618,59 +616,48 @@ export default function SongsPage() {
           key={fx.id}
           className="pointer-events-none fixed inset-0 z-50 grid place-items-center"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,79,216,0.18),transparent_60%)] opacity-80 animate-[pulse_0.6s_ease-in-out_1]" />
-          <div className="max-w-4xl px-6 text-center font-mono text-sm font-black tracking-widest text-white/80 [text-shadow:0_0_14px_rgba(57,183,255,0.35)] animate-[floaty_0.8s_ease-in-out_1]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(149,52,61,0.18),transparent_60%)] opacity-80 animate-[pulse_0.6s_ease-in-out_1]" />
+          <div className="max-w-4xl px-6 text-center font-mono text-sm font-black tracking-widest text-white/80 [text-shadow:0_0_14px_rgba(45,98,77,0.35)] animate-[floaty_0.8s_ease-in-out_1]">
             {fx.chars}
           </div>
         </div>
       ) : null}
 
       {/* Page Header */}
-      <PageCard color="pink">
-        <div className="mb-4 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ff4fd8]/30 bg-[#ff4fd8]/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#2f2461]/70">
-            <span className="h-2 w-2 rounded-full bg-[#ff4fd8] shadow-[0_0_16px_rgba(255,79,216,0.7)]" />
-            OPERATOR MODE — MAIMAI SONG SELECT
-          </div>
-        </div>
-        <SectionHeader color="pink">Song Library + Random Sheets</SectionHeader>
-        <p className="text-center text-sm font-medium leading-6 text-[#2f2461]/70 max-w-3xl mx-auto">
-          Filter the full maimai list, generate a seedable random sheet, then run a ban/pick draft like a tournament stage.
-        </p>
-      </PageCard>
+      <EditionTitle description="Filter the maimai catalog, generate a random sheet, or run a ban/pick draft.">Song library</EditionTitle>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)]">
         {/* Filter + Song Grid */}
-        <PageCard color="blue">
+        <section className="edition-work">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">FILTERS</div>
-              <div className="mt-1 text-sm font-semibold text-[#2f2461]/70">
+              <div className="text-xs font-bold tracking-widest text-pine/60">FILTERS</div>
+              <div className="mt-1 text-sm font-semibold text-pine/70">
                 Showing {stats.shown} / {stats.total}
               </div>
             </div>
-            <div className="text-xs font-semibold text-[#2f2461]/50">
+            <div className="text-xs font-semibold text-pine/50">
               {loading ? "Fetching songs…" : error ? "Fetch failed" : "Ready"}
             </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">SEARCH</span>
+              <span className="text-xs font-bold tracking-widest text-pine/60">SEARCH</span>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="title / artist"
-                className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] placeholder:text-[#2f2461]/30 outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine placeholder:text-pine/30 outline-none ring-1 ring-transparent focus:ring-berry/30"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">CATEGORY</span>
+              <span className="text-xs font-bold tracking-widest text-pine/60">CATEGORY</span>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -681,11 +668,11 @@ export default function SongsPage() {
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">CHART TYPE</span>
+              <span className="text-xs font-bold tracking-widest text-pine/60">CHART TYPE</span>
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)}
-                className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
               >
                 <option value="all">All</option>
                 <option value="dx">DX only</option>
@@ -694,11 +681,11 @@ export default function SongsPage() {
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">REGION</span>
+              <span className="text-xs font-bold tracking-widest text-pine/60">REGION</span>
               <select
                 value={regionFilter}
                 onChange={(e) => setRegionFilter(e.target.value as RegionFilter)}
-                className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
               >
                 <option value="all">All regions</option>
                 <option value="jp">Japan</option>
@@ -709,11 +696,11 @@ export default function SongsPage() {
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">SHEET VERSION</span>
+              <span className="text-xs font-bold tracking-widest text-pine/60">SHEET VERSION</span>
               <select
                 value={sheetVersionFilter}
                 onChange={(e) => setSheetVersionFilter(e.target.value as SheetVersionFilter)}
-                className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
               >
                 <option value="all">All versions</option>
                 {sheetVersions.map((v, index) => (
@@ -726,25 +713,25 @@ export default function SongsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">MIN LV</span>
+                <span className="text-xs font-bold tracking-widest text-pine/60">MIN LV</span>
                 <input
                   type="number"
                   value={minLevel}
                   onChange={(e) => setMinLevel(Number(e.target.value || 1))}
                   min={1}
                   max={15}
-                  className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                  className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                 />
               </label>
               <label className="block">
-                <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">MAX LV</span>
+                <span className="text-xs font-bold tracking-widest text-pine/60">MAX LV</span>
                 <input
                   type="number"
                   value={maxLevel}
                   onChange={(e) => setMaxLevel(Number(e.target.value || 15))}
                   min={1}
                   max={15}
-                  className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                  className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                 />
               </label>
             </div>
@@ -754,14 +741,14 @@ export default function SongsPage() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <label className="block">
-                  <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">SHEET SIZE</span>
+                  <span className="text-xs font-bold tracking-widest text-pine/60">SHEET SIZE</span>
                   <input
                     type="number"
                     value={sheetSize}
                     onChange={(e) => setSheetSize(Number(e.target.value || 12))}
                     min={4}
                     max={40}
-                    className="mt-2 w-[120px] rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                    className="mt-2 w-[120px] rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                   />
                 </label>
               </div>
@@ -771,14 +758,14 @@ export default function SongsPage() {
                   type="button"
                   onClick={generateSheet}
                   disabled={loading || !!error}
-                  className="rounded-full bg-[linear-gradient(180deg,#ff4fd8,#ff2fb1)] text-white cursor-pointer px-6 py-3 text-sm font-semibold shadow-[0_0_0_1px_rgba(255,79,216,0.55),0_0_24px_rgba(255,79,216,0.25)] hover:shadow-[0_0_0_1px_rgba(255,79,216,0.75),0_0_34px_rgba(255,79,216,0.45)] disabled:opacity-50"
+                  className="season-action cursor-pointer disabled:opacity-50"
                 >
                   Generate Random Sheet
                 </button>
                 <button
                   type="button"
                   onClick={resetDraft}
-                  className="rounded-full cursor-pointer border border-[#2f2461]/20 bg-[#2f2461]/5 px-6 py-3 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+                  className="rounded-full cursor-pointer border border-pine/20 bg-pine/5 px-6 py-3 text-sm font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
                 >
                   Reset Sheet
                 </button>
@@ -788,18 +775,18 @@ export default function SongsPage() {
 
           <div className="mt-6">
             <div className="flex items-center justify-between gap-3">
-              <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">SHEET</div>
+              <div className="text-xs font-bold tracking-widest text-pine/60">SHEET</div>
               {displayedEntries.length > 0 ? (
-                <div className="text-xs font-semibold text-[#2f2461]/55">
+                <div className="text-xs font-semibold text-pine/55">
                   Page {currentPage} / {totalPages}
                 </div>
               ) : null}
             </div>
-            <p className="mt-2 text-sm font-semibold text-[#2f2461]/70">{promptText}</p>
+            <p className="mt-2 text-sm font-semibold text-pine/70">{promptText}</p>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="song-register">
               {displayedEntries.length === 0 ? (
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/60 p-5 text-sm text-[#2f2461]/50 sm:col-span-2">
+                <div className="py-5 text-sm text-pine/75">
                   {mode.enabled
                     ? sheet.length === 0
                       ? "Generate a sheet to begin."
@@ -813,16 +800,16 @@ export default function SongsPage() {
                     type="button"
                     onClick={() => clickEntry(x.id)}
                     className={
-                      "relative overflow-hidden rounded-2xl border p-4 text-left ring-1 transition " +
+                      "relative transition-colors " +
                       (x.status === "picked"
                         ? "border-emerald-400/25 bg-emerald-50 ring-emerald-300/15"
                         : x.status === "banned"
                           ? "border-red-400/25 bg-red-50 ring-red-300/15"
-                          : "border-[#2f2461]/10 bg-white/80 ring-[#2f2461]/5 hover:border-[#ff4fd8]/20 hover:bg-[#ff4fd8]/5")
+                          : "bg-transparent")
                     }
                   >
                     <div className="flex items-start gap-3 cursor-pointer">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#2f2461]/10 bg-[#2f2461]/5 ring-1 ring-[#2f2461]/5">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-pine/10 bg-pine/5 ring-1 ring-pine/5">
                         {maimaiCoverUrl(x.imageName) ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -835,7 +822,7 @@ export default function SongsPage() {
                             }}
                           />
                         ) : (
-                          <div className="grid h-full w-full place-items-center text-[10px] font-black tracking-widest text-[#2f2461]/40">
+                          <div className="grid h-full w-full place-items-center text-[10px] font-black tracking-widest text-pine/40">
                             DMMC
                           </div>
                         )}
@@ -845,24 +832,24 @@ export default function SongsPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-[#2f2461]">
+                            <div className="truncate text-sm font-bold text-pine">
                               {x.title}
                             </div>
-                            <div className="mt-1 truncate text-xs font-semibold text-[#2f2461]/60">
+                            <div className="mt-1 truncate text-xs font-semibold text-pine/60">
                               {x.artist}
                             </div>
                           </div>
-                          <div className="shrink-0 text-xs font-bold text-[#2f2461]/55">
+                          <div className="shrink-0 text-xs font-bold text-pine/55">
                             {x.maxLevelValue != null ? `MAX ${x.maxLevelValue}` : ""}
                           </div>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2f2461]/55">
-                          <span className="rounded-full bg-[#2f2461]/5 px-3 py-1 ring-1 ring-[#2f2461]/10">
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-pine/55">
+                          <span className="rounded-full bg-pine/5 px-3 py-1 ring-1 ring-pine/10">
                             {x.category}
                           </span>
                           {x.bpm != null ? (
-                            <span className="rounded-full bg-[#2f2461]/5 px-3 py-1 ring-1 ring-[#2f2461]/10">
+                            <span className="rounded-full bg-pine/5 px-3 py-1 ring-1 ring-pine/10">
                               {x.bpm} BPM
                             </span>
                           ) : null}
@@ -874,7 +861,7 @@ export default function SongsPage() {
                             />
                           ))}
                           {x.status !== "available" ? (
-                            <span className="rounded-full bg-[#2f2461]/5 px-3 py-1 ring-1 ring-[#2f2461]/10">
+                            <span className="rounded-full bg-pine/5 px-3 py-1 ring-1 ring-pine/10">
                               {x.status.toUpperCase()}
                             </span>
                           ) : null}
@@ -892,11 +879,11 @@ export default function SongsPage() {
                   type="button"
                   onClick={() => setPage((p) => clamp(p - 1, 1, totalPages))}
                   disabled={currentPage <= 1}
-                  className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-4 py-2 text-xs font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full border border-pine/20 bg-pine/5 px-4 py-2 text-xs font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
-                <div className="text-xs font-semibold text-[#2f2461]/55">
+                <div className="text-xs font-semibold text-pine/55">
                   Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
                   {Math.min(currentPage * ITEMS_PER_PAGE, displayedEntries.length)} of {displayedEntries.length}
                 </div>
@@ -904,23 +891,23 @@ export default function SongsPage() {
                   type="button"
                   onClick={() => setPage((p) => clamp(p + 1, 1, totalPages))}
                   disabled={currentPage >= totalPages}
-                  className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-4 py-2 text-xs font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full border border-pine/20 bg-pine/5 px-4 py-2 text-xs font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                 </button>
               </div>
             ) : null}
           </div>
-        </PageCard>
+        </section>
 
         {/* Right Sidebar */}
         <div className="space-y-4">
           {/* Ban / Pick Mode */}
-          <PageCard color="blue">
-            <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">BAN / PICK MODE</div>
+          <section className="edition-work">
+            <div className="text-xs font-bold tracking-widest text-pine/60">BAN / PICK MODE</div>
 
             <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="text-sm font-semibold text-[#2f2461]/80">
+              <div className="text-sm font-semibold text-pine/80">
                 Draft Control
               </div>
               <button
@@ -933,8 +920,8 @@ export default function SongsPage() {
                 className={
                   "rounded-full px-4 py-2 text-sm font-semibold ring-1 transition " +
                   (mode.enabled
-                    ? "bg-[#ff4fd8]/15 text-[#2f2461] ring-[#ff4fd8]/25"
-                    : "bg-[#2f2461]/5 text-[#2f2461]/65 ring-[#2f2461]/10 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]")
+                    ? "bg-berry/15 text-pine ring-berry/25"
+                    : "bg-pine/5 text-pine/65 ring-pine/10 hover:bg-berry/10 hover:text-pine")
                 }
               >
                 {mode.enabled ? "Enabled" : "Disabled"}
@@ -943,25 +930,25 @@ export default function SongsPage() {
 
             <div className="mt-4 grid grid-cols-1 gap-3">
               <label className="block">
-                <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">TEAM A</span>
+                <span className="text-xs font-bold tracking-widest text-pine/60">TEAM A</span>
                 <input
                   value={mode.teamA}
                   onChange={(e) => setMode((m) => ({ ...m, teamA: e.target.value }))}
-                  className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                  className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                 />
               </label>
               <label className="block">
-                <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">TEAM B</span>
+                <span className="text-xs font-bold tracking-widest text-pine/60">TEAM B</span>
                 <input
                   value={mode.teamB}
                   onChange={(e) => setMode((m) => ({ ...m, teamB: e.target.value }))}
-                  className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                  className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                 />
               </label>
 
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">BANS / TEAM</span>
+                  <span className="text-xs font-bold tracking-widest text-pine/60">BANS / TEAM</span>
                   <input
                     type="number"
                     min={0}
@@ -973,11 +960,11 @@ export default function SongsPage() {
                         bansPerTeam: clamp(Number(e.target.value || 0), 0, 5),
                       }))
                     }
-                    className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                    className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold tracking-widest text-[#2f2461]/60">PICKS / TEAM</span>
+                  <span className="text-xs font-bold tracking-widest text-pine/60">PICKS / TEAM</span>
                   <input
                     type="number"
                     min={0}
@@ -989,17 +976,17 @@ export default function SongsPage() {
                         picksPerTeam: clamp(Number(e.target.value || 0), 0, 10),
                       }))
                     }
-                    className="mt-2 w-full rounded-xl border border-[#2f2461]/20 bg-white/80 px-4 py-3 text-sm text-[#2f2461] outline-none ring-1 ring-transparent focus:ring-[#ff4fd8]/30"
+                    className="mt-2 w-full rounded-xl border border-pine/20 bg-white/80 px-4 py-3 text-sm text-pine outline-none ring-1 ring-transparent focus:ring-berry/30"
                   />
                 </label>
               </div>
 
-              <div className="mt-1 rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4">
-                <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">STATUS</div>
-                <div className="mt-2 text-sm font-semibold text-[#2f2461]/80">
+              <div className="mt-1 rounded-2xl border border-pine/10 bg-white/60 p-4">
+                <div className="text-xs font-bold tracking-widest text-pine/60">STATUS</div>
+                <div className="mt-2 text-sm font-semibold text-pine/80">
                   Turn {Math.min(turn + 1, actionPlan.length)} / {actionPlan.length}
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#2f2461]/55">
+                <div className="mt-1 text-xs font-semibold text-pine/55">
                   {mode.enabled ? (isDone ? "Completed" : "In Progress") : "Off"}
                 </div>
 
@@ -1021,7 +1008,7 @@ export default function SongsPage() {
                       setTurn(0);
                       setSheet((prev) => prev.map((x) => ({ ...x, status: "available" })));
                     }}
-                    className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-6 py-3 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+                    className="rounded-full border border-pine/20 bg-pine/5 px-6 py-3 text-sm font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
                   >
                     Reset Draft
                   </button>
@@ -1047,12 +1034,12 @@ export default function SongsPage() {
                 </div>
               </div>
             </div>
-          </PageCard>
+          </section>
 
           {/* Data Source */}
-          <PageCard color="blue">
-            <div className="text-xs font-bold tracking-widest text-[#2f2461]/60">DATA SOURCE</div>
-            <p className="mt-2 text-sm leading-6 text-[#2f2461]/70">
+          <section className="edition-work">
+            <div className="text-xs font-bold tracking-widest text-pine/60">DATA SOURCE</div>
+            <p className="mt-2 text-sm leading-6 text-pine/70">
               Songs are cached in IndexedDB for faster load. Use sync to refresh from the community dataset.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1060,27 +1047,27 @@ export default function SongsPage() {
                 type="button"
                 onClick={syncSongs}
                 disabled={syncing}
-                className="inline-flex items-center justify-center rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-4 py-2 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-full border border-pine/20 bg-pine/5 px-4 py-2 text-sm font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {syncing ? "Syncing..." : "Sync"}
               </button>
-              <span className="text-xs text-[#2f2461]/55">
+              <span className="text-xs text-pine/55">
                 {lastSyncedAt
                   ? `Last sync: ${new Date(lastSyncedAt).toLocaleString()}`
                   : "No sync history yet"}
               </span>
             </div>
             <a
-              className="mt-3 inline-flex items-center justify-center rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-4 py-2 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#ff4fd8]/10 hover:text-[#2f2461]"
+              className="mt-3 inline-flex items-center justify-center rounded-full border border-pine/20 bg-pine/5 px-4 py-2 text-sm font-semibold text-pine/70 hover:bg-berry/10 hover:text-pine"
               href="https://arcade-songs.zetaraku.dev/maimai/"
               target="_blank"
               rel="noreferrer"
             >
               Thanks zetaraku.dev
             </a>
-          </PageCard>
+          </section>
         </div>
       </div>
-    </PageWrapper>
+    </EditionPage>
   );
 }

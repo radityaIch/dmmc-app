@@ -11,6 +11,13 @@ async function requireAuth(ctx: QueryCtx | MutationCtx) {
     return identity;
 }
 
+async function requireAdmin(ctx: QueryCtx | MutationCtx) {
+    const identity = await requireAuth(ctx);
+    const user = await authComponent.getAuthUser(ctx);
+    if (user.role !== "admin") throw new Error("Admin access required");
+    return identity;
+}
+
 // ─── queries ──────────────────────────────────────────────
 
 /** List approved events (public) with organizer info. */
@@ -65,12 +72,11 @@ export const listMine = query({
     },
 });
 
-/** List ALL events with resolved organizer info (admin-only query —
- *  role check happens in the admin layout server-side). */
+/** List all events with resolved organizer info for administrators. */
 export const listAll = query({
     args: {},
     handler: async (ctx) => {
-        await requireAuth(ctx);
+        await requireAdmin(ctx);
         const events = await ctx.db.query("event").order("desc").collect();
 
         // Resolve organizer profiles in parallel (name + image only, no PII)
@@ -204,7 +210,7 @@ export const remove = mutation({
 export const approve = mutation({
     args: { id: v.id("event") },
     handler: async (ctx, { id }) => {
-        const identity = await requireAuth(ctx);
+        const identity = await requireAdmin(ctx);
         const existing = await ctx.db.get(id);
         if (!existing) throw new Error("Event not found");
         await ctx.db.patch(id, {
@@ -219,7 +225,7 @@ export const approve = mutation({
 export const adminRemove = mutation({
     args: { id: v.id("event") },
     handler: async (ctx, { id }) => {
-        const identity = await requireAuth(ctx);
+        const identity = await requireAdmin(ctx);
         const existing = await ctx.db.get(id);
         if (!existing) throw new Error("Event not found");
         await ctx.db.patch(id, {

@@ -1,0 +1,43 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.layer i {
+  position: absolute;
+  top: -10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdf4;
+  box-shadow: 0 1px 2px #38635f66;
+  animation: fall linear infinite;
+}
+
+/* Invert the local luminance, then tint the shadows pine. Bright highlights
+   clip to white, so the same flake stays snowy over the dark hero and footer. */
+@supports (backdrop-filter: invert(1)) {
+  .layer i {
+    background: transparent;
+    backdrop-filter: grayscale(1) invert(1) contrast(2) invert(.14)
+      sepia(1) saturate(3) hue-rotate(92deg) brightness(2.3);
+  }
+}
+
+@keyframes fall {
+  0% { transform: translate(0, 0); }
+  48% { transform: translate(var(--drift), 49vh); }
+  100% { transform: translate(0, calc(100vh + 16px)); }
+}
+
+.layer[data-paused] i { animation-play-state: paused; }
+
+@media (max-width: 640px) {
+  .layer i:nth-child(n + 19) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .layer { display: none; }
+}

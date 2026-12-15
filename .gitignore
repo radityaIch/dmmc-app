@@ -43,3 +43,17 @@ next-env.d.ts
 .vercel
 
 .env.local
+.agents
+.claude
+.codex
+.hermes
+.impeccable
+.minimax
+.zcode
+
+.github/agents
+.github/hooks
+.github/skills
+
+DESIGN.md
+PRODUCT.md

@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { authServer } from "./lib/auth/server";
 import { Navbar } from "./components/Navbar";
-import { ArcadeBackground } from "./components/ArcadeBackground";
+import { HolidayMusic } from "./components/HolidayMusic";
+import { Snowfall } from "./components/Snowfall";
 import { Footer } from "./components/Footer";
 import { PwaRegister } from "./components/PwaRegister";
 import { ConvexClientProvider } from "@/app/components/ConvexClientProvider";
-import { getToken, preloadAuthQuery } from "./lib/auth/server";
-import { api } from "@/convex/_generated/api";
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,11 +19,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport = { themeColor: "#0c3029" };
+
 export const metadata: Metadata = {
   title: "DMMC — Denpasar Maimai Community",
   description:
     "Denpasar’s home for maimai players — arcade meetups, high scores, and rhythm game vibes.",
-  themeColor: "#FF4FD8",
   openGraph: {
     title: "DMMC — Denpasar Maimai Community",
     description:
@@ -46,8 +46,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const token = await getToken();
-  const preloadedUser = await preloadAuthQuery(api.handlers.auth.getCurrentUser);
+  const initialToken = await authServer?.getToken();
   return (
     <html lang="en">
       <head>
@@ -59,16 +58,18 @@ export default async function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-dvh bg-[#17061f] text-white antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} min-h-dvh bg-[#103c32] text-white antialiased`}
       >
-        <ConvexClientProvider initialToken={token}>
+        <ConvexClientProvider initialToken={initialToken}>
           <PwaRegister />
-          <ArcadeBackground />
-          <Navbar preloadedUser={preloadedUser} />
+          <Snowfall />
+          <HolidayMusic>
+          <Navbar />
           <div className="relative">
             {children}
           </div>
           <Footer />
+          </HolidayMusic>
         </ConvexClientProvider>
       </body>
     </html>

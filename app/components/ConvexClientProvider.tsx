@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ConvexProviderWithAuth, ConvexReactClient } from "convex/react";
 import { convexAuthClient } from "@/app/lib/auth/client";
 
-const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+const convex = url ? new ConvexReactClient(url) : null;
 let initialTokenUsed = false;
 
 export function ConvexClientProvider({
@@ -16,6 +17,7 @@ export function ConvexClientProvider({
 }) {
     const useBetterAuth = useBetterAuthFromClient(initialToken);
 
+    if (!convex) return children;
     return (
         <ConvexProviderWithAuth client={convex} useAuth={useBetterAuth}>
             {children}

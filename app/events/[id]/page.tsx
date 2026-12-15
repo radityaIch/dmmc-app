@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { useQuery } from "@/app/lib/event-client";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { eventDate, eventTime } from "@/app/lib/events";
@@ -25,11 +25,11 @@ export default function EventDetailPage() {
     const id = params.id as Id<"event">;
     const event = useQuery(api.handlers.event.getById, { id });
 
-    if (event === undefined) {
+    if (process.env.NEXT_PUBLIC_CONVEX_URL && event === undefined) {
         return (
             <PageWrapper>
                 <div className="flex items-center justify-center py-10">
-                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#ff4fd8]/30 border-t-[#ff4fd8]" />
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-berry/30 border-t-berry" />
                     <span className="ml-3 text-sm font-semibold text-white/50">
                         Loading event…
                     </span>
@@ -38,17 +38,17 @@ export default function EventDetailPage() {
         );
     }
 
-    if (event === null) {
+    if (!event) {
         return (
             <PageWrapper>
                 <PageCard color="pink" className="text-center mb-12">
                     <h1 className="text-xl font-black text-red-500">Event Not Found</h1>
-                    <p className="mt-2 text-sm text-[#2f2461]/60">
+                    <p className="mt-2 text-sm text-pine/60">
                         This event may have been removed or doesn&apos;t exist.
                     </p>
                     <Link
                         href="/events"
-                        className="mt-4 inline-block rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-4 py-2 text-sm font-semibold text-[#2f2461]/70 hover:bg-[#2f2461]/10"
+                        className="mt-4 inline-block rounded-full border border-pine/20 bg-pine/5 px-4 py-2 text-sm font-semibold text-pine/70 hover:bg-pine/10"
                     >
                         ← Back to Events
                     </Link>
@@ -79,18 +79,18 @@ export default function EventDetailPage() {
                             <img
                                 src={event.organizer.image}
                                 alt=""
-                                className="h-7 w-7 rounded-full object-cover ring-2 ring-[#ff4fd8]/30"
+                                className="h-7 w-7 rounded-full object-cover ring-2 ring-berry/30"
                             />
                         ) : (
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff4fd8]/10 text-xs font-bold text-[#d63fb5] ring-2 ring-[#ff4fd8]/30">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-berry/10 text-xs font-bold text-berry ring-2 ring-berry/30">
                                 {event.organizer.name.charAt(0).toUpperCase()}
                             </span>
                         )}
                         <div className="text-center">
-                            <div className="text-sm font-semibold text-[#2f2461]">
+                            <div className="text-sm font-semibold text-pine">
                                 {event.organizer.name}
                             </div>
-                            <div className="text-[11px] font-medium text-[#2f2461]/45">
+                            <div className="text-[11px] font-medium text-pine/45">
                                 Organizer
                             </div>
                         </div>
@@ -99,35 +99,35 @@ export default function EventDetailPage() {
 
                 {/* Date / Time pills */}
                 <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2f2461]/5 px-3.5 py-1.5 text-sm font-semibold text-[#2f2461]/75 ring-1 ring-[#2f2461]/10">
-                        <span className="text-[#2f2461]/40">📅</span>{" "}
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-pine/5 px-3.5 py-1.5 text-sm font-semibold text-pine/75 ring-1 ring-pine/10">
+                        <span className="text-pine/40">📅</span>{" "}
                         {formatFullDate(date)}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2f2461]/5 px-3.5 py-1.5 text-sm font-semibold text-[#2f2461]/75 ring-1 ring-[#2f2461]/10">
-                        <span className="text-[#2f2461]/40">🕐</span> {time}
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-pine/5 px-3.5 py-1.5 text-sm font-semibold text-pine/75 ring-1 ring-pine/10">
+                        <span className="text-pine/40">🕐</span> {time}
                     </span>
                 </div>
 
                 {/* Description */}
-                <div className="mb-6 border-t border-[#ff4fd8]/15 pt-6">
-                    <div className="text-xs font-bold tracking-widest text-[#2f2461]/45 text-center mb-3">
+                <div className="mb-6 border-t border-berry/15 pt-6">
+                    <div className="text-xs font-bold tracking-widest text-pine/45 text-center mb-3">
                         ABOUT THIS EVENT
                     </div>
-                    <p className="whitespace-pre-line text-sm leading-7 text-[#2f2461]/70 text-center max-w-2xl mx-auto">
+                    <p className="whitespace-pre-line text-sm leading-7 text-pine/70 text-center max-w-2xl mx-auto">
                         {event.description}
                     </p>
                 </div>
 
                 {/* Location card */}
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4">
-                    <div className="text-xs font-bold tracking-widest text-[#2f2461]/45 text-center mb-2">
+                <div className="rounded-2xl border border-pine/10 bg-white/60 p-4">
+                    <div className="text-xs font-bold tracking-widest text-pine/45 text-center mb-2">
                         LOCATION
                     </div>
-                    <div className="text-sm font-bold text-[#2f2461] text-center">
+                    <div className="text-sm font-bold text-pine text-center">
                         {event.location.name}
                     </div>
                     {event.location.address && (
-                        <div className="mt-1 text-xs text-[#2f2461]/50 text-center">
+                        <div className="mt-1 text-xs text-pine/50 text-center">
                             📍 {event.location.address}
                         </div>
                     )}
@@ -137,7 +137,7 @@ export default function EventDetailPage() {
                                 href={event.location.googleMapURL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[#ff4fd8]/30 bg-[#ff4fd8]/10 px-4 py-2 text-xs font-semibold text-[#d63fb5] transition hover:bg-[#ff4fd8]/20 hover:text-[#2f2461]"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-berry/30 bg-berry/10 px-4 py-2 text-xs font-semibold text-berry transition hover:bg-berry/20 hover:text-pine"
                             >
                                 Open in Google Maps
                                 <span>↗</span>

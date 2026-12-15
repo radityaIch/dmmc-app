@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160">
+  <defs>
+    <g id="pine"><path fill="#dca957" d="M-3 0h6v13h-6z"/><path fill="#69ab90" d="m0-65 17 25h-8l15 21H13L30 3h-60l17-22h-11l15-21h-8z"/><path fill="#f3eddb" d="m0-65 8 12-6-3-4 4-5-2z"/></g>
+    <pattern id="snow" width="53" height="34" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="#e9efd7"/><path d="M38 22v6m-3-3h6" stroke="#efcb82"/></pattern>
+  </defs>
+  <path fill="url(#snow)" d="M0 15h600v145H0z"/>
+  <circle cx="511" cy="46" r="24" fill="#f3d998"/>
+  <path fill="#367162" d="M0 126q100-60 210-21t200-4 190-9v68H0z"/>
+  <use href="#pine" transform="translate(30 130) scale(1.3)"/><use href="#pine" transform="translate(82 125) scale(.8)"/>
+  <use href="#pine" transform="translate(467 125) scale(.84)"/><use href="#pine" transform="translate(558 134) scale(1.35)"/>
+  <path fill="#f8edd5" d="M0 140q92-30 205-5t220-4 175 4v25H0z"/>
+  <!-- Santa peeking out from the snow with a peppermint cane -->
+  <path fill="#b33c41" d="M322 145q2-34 30-34t33 36z"/>
+  <circle cx="353" cy="101" r="18" fill="#eabc92"/>
+  <path fill="#fff6e2" d="M333 101q10 10 20 3 9 7 19-3-3 23-20 25-15-2-19-25z"/>
+  <path fill="#c4484c" d="M332 92q8-37 42-24l6 12q-12-8-15-5l7 17z"/>
+  <path d="M334 92h36" stroke="#fff6e2" stroke-width="7" stroke-linecap="round"/><circle cx="381" cy="81" r="5" fill="#fff6e2"/>
+  <g fill="#40382f"><circle cx="346" cy="99" r="1.8"/><circle cx="359" cy="99" r="1.8"/></g>
+  <path id="cane" d="m388 140 9-32q3-12 12-8 6 3 2 11" fill="none" stroke="#fff6e2" stroke-width="7" stroke-linecap="round"/>
+  <path d="m388 140 9-32q3-12 12-8 6 3 2 11" fill="none" stroke="#b83d42" stroke-width="7" stroke-dasharray="5 6"/>
+</svg>

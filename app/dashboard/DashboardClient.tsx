@@ -29,19 +29,19 @@ export function DashboardClient({ preloadedUser }: DashboardClientProps) {
                         <img
                             src={user.image}
                             alt={user.name ?? "Avatar"}
-                            className="h-14 w-14 rounded-full border-2 border-[#ff4fd8]/40 object-cover"
+                            className="h-14 w-14 rounded-full border-2 border-berry/40 object-cover"
                         />
                     ) : (
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#ff4fd8]/30 bg-[#ff4fd8]/10 text-xl font-black text-[#d63fb5]">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-berry/30 bg-berry/10 text-xl font-black text-berry">
                             {(user.name ?? "?")[0].toUpperCase()}
                         </div>
                     )}
                     <div>
-                        <h1 className="text-2xl font-black tracking-tight text-[#2f2461]">
+                        <h1 className="text-2xl font-black tracking-tight text-pine">
                             {user.name ?? "Player"}
                         </h1>
                         {secondaryLabel ? (
-                            <p className="text-sm text-[#2f2461]/50">{secondaryLabel}</p>
+                            <p className="text-sm text-pine/50">{secondaryLabel}</p>
                         ) : null}
                     </div>
                 </div>
@@ -72,12 +72,12 @@ function DashCard({
     return (
         <Link
             href={href}
-            className="group flex flex-col gap-2 rounded-2xl border border-[#ff4fd8]/15 bg-white/80 p-5 shadow-[0_2px_8px_rgba(255,79,216,0.06)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#ff4fd8]/30 hover:shadow-[0_6px_20px_rgba(255,79,216,0.12)]"
+            className="group flex flex-col gap-2 rounded-2xl border border-berry/15 bg-white/80 p-5 shadow-[0_2px_8px_rgba(149,52,61,0.06)] transition-all duration-150 hover:-translate-y-0.5 hover:border-berry/30 hover:shadow-[0_6px_20px_rgba(149,52,61,0.12)]"
         >
-            <span className="text-base font-bold text-[#2f2461] transition-colors group-hover:text-[#d63fb5]">
+            <span className="text-base font-bold text-pine transition-colors group-hover:text-berry">
                 {title}
             </span>
-            <span className="text-sm text-[#2f2461]/55">{description}</span>
+            <span className="text-sm text-pine/55">{description}</span>
         </Link>
     );
 }

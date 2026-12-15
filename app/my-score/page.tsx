@@ -1,5 +1,7 @@
 "use client";
 
+import { authClient } from "../lib/auth/client";
+
 import { Chart } from "chart.js/auto";
 import type { Chart as ChartJS, ChartConfiguration } from "chart.js";
 import domtoimage from "dom-to-image";
@@ -9,7 +11,6 @@ import { DifficultyChip } from "../components/DifficultyChip";
 import { PageCard } from "../components/PageCard";
 import { PageWrapper } from "../components/PageWrapper";
 import { SectionHeader } from "../components/SectionHeader";
-import { authClient } from "../lib/auth/client";
 import { db } from "../lib/db";
 import { maimaiCoverUrl } from "../lib/maimai";
 import type { MaimaiSong } from "../lib/maimai";
@@ -1544,7 +1545,7 @@ export default function MyScorePage() {
       <PageWrapper>
         <PageCard color="green" className="mx-auto max-w-md mb-12">
           <div className="flex items-center justify-center py-8">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#2cb869]/30 border-t-[#2cb869]" />
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-fir/30 border-t-fir" />
           </div>
         </PageCard>
       </PageWrapper>
@@ -1562,7 +1563,7 @@ export default function MyScorePage() {
             <SectionHeader color="green" className="mb-0 flex-1">My Score</SectionHeader>
           </div>
 
-          <p className="mb-6 text-center text-sm font-medium leading-6 text-[#2f2461]/70">
+          <p className="mb-6 text-center text-sm font-medium leading-6 text-pine/70">
             Sign in with WhatsApp to view your score.
           </p>
 
@@ -1591,7 +1592,7 @@ export default function MyScorePage() {
     <PageWrapper>
       <PageCard color="green">
         <div className="mb-4 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2cb869]/30 bg-[#2cb869]/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#2f2461]/70">
+          <div className="inline-flex items-center gap-2 rounded-full border border-fir/30 bg-fir/10 px-4 py-2 text-xs font-semibold tracking-wider text-pine/70">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.6)]" />
             MY SCORE
           </div>
@@ -1599,21 +1600,21 @@ export default function MyScorePage() {
 
         <SectionHeader color="green">maimai DX NET Import Receiver</SectionHeader>
 
-        <p className="mb-6 text-center text-sm font-medium leading-6 text-[#2f2461]/70 max-w-3xl mx-auto">
+        <p className="mb-6 text-center text-sm font-medium leading-6 text-pine/70 max-w-3xl mx-auto">
           Keep this tab open. When you run the bookmarklet on maimaidx-eng.com, it will send your exported scores here.
         </p>
 
-        <div className="rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-2xl border border-pine/10 bg-white/60 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <div className="text-xs font-bold tracking-widest text-[#2f2461]/45 mb-1">STATUS</div>
-            <div className="text-sm font-semibold text-[#2f2461]/80 break-words">{status}</div>
+            <div className="text-xs font-bold tracking-widest text-pine/45 mb-1">STATUS</div>
+            <div className="text-sm font-semibold text-pine/80 break-words">{status}</div>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
             <button
               type="button"
               onClick={saveToJson}
               disabled={!payload}
-              className="rounded-full border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#2f2461]/70 hover:bg-white hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-pine/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-pine/70 hover:bg-white hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
             >
               Save JSON
             </button>
@@ -1621,7 +1622,7 @@ export default function MyScorePage() {
               type="button"
               onClick={() => exportTop50("png")}
               disabled={!payload || exporting != null}
-              className="rounded-full border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#2f2461]/70 hover:bg-white hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-pine/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-pine/70 hover:bg-white hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
             >
               {exporting === "png" ? "Rendering PNG..." : "Top 50 PNG"}
             </button>
@@ -1629,14 +1630,14 @@ export default function MyScorePage() {
               type="button"
               onClick={() => exportTop50("pdf")}
               disabled={!payload || exporting != null}
-              className="rounded-full border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#2f2461]/70 hover:bg-white hover:text-[#2f2461] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-pine/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-pine/70 hover:bg-white hover:text-pine disabled:cursor-not-allowed disabled:opacity-50"
             >
               {exporting === "pdf" ? "Rendering PDF..." : "Top 50 PDF"}
             </button>
             <button
               type="button"
               onClick={clearSaved}
-              className="rounded-full border border-[#2f2461]/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#2f2461]/70 hover:bg-white hover:text-[#2f2461]"
+              className="rounded-full border border-pine/20 bg-white/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-pine/70 hover:bg-white hover:text-pine"
             >
               Clear Saved
             </button>
@@ -1648,41 +1649,41 @@ export default function MyScorePage() {
         <>
           <PageCard color="blue">
             <SectionHeader color="blue">Import Meta</SectionHeader>
-            <div className="mx-auto max-w-sm rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4 space-y-3">
+            <div className="mx-auto max-w-sm rounded-2xl border border-pine/10 bg-white/60 p-4 space-y-3">
               <div>
-                <div className="text-xs font-semibold text-[#2f2461]/55">Schema</div>
-                <div className="mt-0.5 text-sm font-semibold text-[#2f2461]">{payload.schema}</div>
+                <div className="text-xs font-semibold text-pine/55">Schema</div>
+                <div className="mt-0.5 text-sm font-semibold text-pine">{payload.schema}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[#2f2461]/55">Origin</div>
-                <div className="mt-0.5 text-sm font-semibold text-[#2f2461]">{payload.origin}</div>
+                <div className="text-xs font-semibold text-pine/55">Origin</div>
+                <div className="mt-0.5 text-sm font-semibold text-pine">{payload.origin}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[#2f2461]/55">Exported</div>
-                <div className="mt-0.5 text-sm font-semibold text-[#2f2461]">
+                <div className="text-xs font-semibold text-pine/55">Exported</div>
+                <div className="mt-0.5 text-sm font-semibold text-pine">
                   {new Date(payload.exportedAt).toLocaleString()}
                 </div>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4">
-                <div className="text-sm font-semibold text-[#2f2461]/80">Scores: {summary.scoreTotal}</div>
+              <div className="rounded-2xl border border-pine/10 bg-white/60 p-4">
+                <div className="text-sm font-semibold text-pine/80">Scores: {summary.scoreTotal}</div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                   {Array.from(summary.scoreByDiff.entries()).map(([k, v]) => (
-                    <div key={k} className="rounded-xl border border-[#2f2461]/10 bg-white/80 px-3 py-2">
+                    <div key={k} className="rounded-xl border border-pine/10 bg-white/80 px-3 py-2">
                       <div>
                         <DifficultyChip difficulty={k} showIcon={false} />
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-[#2f2461]/80">{v}</div>
+                      <div className="mt-1 text-sm font-semibold text-pine/80">{v}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2f2461]/10 bg-white/60 p-4">
-                <div className="text-sm font-semibold text-[#2f2461]/80">PROFILE</div>
-                <div className="mt-1 text-xs font-semibold tracking-wide text-[#2f2461]/65">
+              <div className="rounded-2xl border border-pine/10 bg-white/60 p-4">
+                <div className="text-sm font-semibold text-pine/80">PROFILE</div>
+                <div className="mt-1 text-xs font-semibold tracking-wide text-pine/65">
                   PLAYER: {payload.playerName ?? "Unknown"}
                 </div>
                 <div className="mt-3">
@@ -1703,7 +1704,7 @@ export default function MyScorePage() {
                     </div>
                   </div>
                 </div>
-                {/* <div className="mt-2 text-xs font-semibold text-[#2f2461]/65">Tier Range: {ratingTier.rangeLabel}</div> */}
+                {/* <div className="mt-2 text-xs font-semibold text-pine/65">Tier Range: {ratingTier.rangeLabel}</div> */}
               </div>
             </div>
           </PageCard>
@@ -1713,63 +1714,63 @@ export default function MyScorePage() {
               <SectionHeader color="blue">Performance Analytics</SectionHeader>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-[#2f2461]/10 bg-white/70 p-3">
-                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/50">AVG ACHV</div>
-                  <div className="mt-1 text-lg font-black text-[#2f2461]">
+                <div className="rounded-xl border border-pine/10 bg-white/70 p-3">
+                  <div className="text-[10px] font-bold tracking-widest text-pine/50">AVG ACHV</div>
+                  <div className="mt-1 text-lg font-black text-pine">
                     {analytics.averageAchievement != null ? `${analytics.averageAchievement.toFixed(4)}%` : "-"}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#2f2461]/10 bg-white/70 p-3">
-                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/50">MAX ACHV</div>
-                  <div className="mt-1 text-lg font-black text-[#2f2461]">
+                <div className="rounded-xl border border-pine/10 bg-white/70 p-3">
+                  <div className="text-[10px] font-bold tracking-widest text-pine/50">MAX ACHV</div>
+                  <div className="mt-1 text-lg font-black text-pine">
                     {analytics.maxAchievement != null ? `${analytics.maxAchievement.toFixed(4)}%` : "-"}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#2f2461]/10 bg-white/70 p-3">
-                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/50">AP / FC</div>
-                  <div className="mt-1 text-lg font-black text-[#2f2461]">
+                <div className="rounded-xl border border-pine/10 bg-white/70 p-3">
+                  <div className="text-[10px] font-bold tracking-widest text-pine/50">AP / FC</div>
+                  <div className="mt-1 text-lg font-black text-pine">
                     {analytics.apCount} / {analytics.fcCount}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#2f2461]/10 bg-white/70 p-3">
-                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/50">FSD / FS</div>
-                  <div className="mt-1 text-lg font-black text-[#2f2461]">
+                <div className="rounded-xl border border-pine/10 bg-white/70 p-3">
+                  <div className="text-[10px] font-bold tracking-widest text-pine/50">FSD / FS</div>
+                  <div className="mt-1 text-lg font-black text-pine">
                     {analytics.fsdCount} / {analytics.fsCount}
                   </div>
                 </div>
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/70 p-4">
-                  <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">DIFFICULTY SPREAD</div>
+                <div className="rounded-2xl border border-pine/10 bg-white/70 p-4">
+                  <div className="text-xs font-bold tracking-widest text-pine/55">DIFFICULTY SPREAD</div>
                   <div className="mt-2 h-56">
                     <canvas ref={difficultyChartCanvasRef} />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/70 p-4">
-                  <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">ACHIEVEMENT BANDS</div>
+                <div className="rounded-2xl border border-pine/10 bg-white/70 p-4">
+                  <div className="text-xs font-bold tracking-widest text-pine/55">ACHIEVEMENT BANDS</div>
                   <div className="mt-2 h-56">
                     <canvas ref={achievementBandCanvasRef} />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/70 p-4">
-                  <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">CHART TYPE SPLIT</div>
+                <div className="rounded-2xl border border-pine/10 bg-white/70 p-4">
+                  <div className="text-xs font-bold tracking-widest text-pine/55">CHART TYPE SPLIT</div>
                   <div className="mt-2 h-56">
                     <canvas ref={chartTypeCanvasRef} />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/70 p-4">
-                  <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">RATING SOURCE</div>
+                <div className="rounded-2xl border border-pine/10 bg-white/70 p-4">
+                  <div className="text-xs font-bold tracking-widest text-pine/55">RATING SOURCE</div>
                   <div className="mt-2 h-56">
                     <canvas ref={ratingSourceCanvasRef} />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#2f2461]/10 bg-white/70 p-4 lg:col-span-2">
-                  <div className="text-xs font-bold tracking-widest text-[#2f2461]/55">TOP 50 CONTRIBUTION</div>
+                <div className="rounded-2xl border border-pine/10 bg-white/70 p-4 lg:col-span-2">
+                  <div className="text-xs font-bold tracking-widest text-pine/55">TOP 50 CONTRIBUTION</div>
                   <div className="mt-2 h-56">
                     <canvas ref={top50ContributionCanvasRef} />
                   </div>
@@ -1780,8 +1781,8 @@ export default function MyScorePage() {
 
           <PageCard color="pink">
             <SectionHeader color="pink">Top Scores (Highest to Lowest)</SectionHeader>
-            <div className="h-96 overflow-y-auto rounded-2xl border border-[#2f2461]/10 bg-white/60 ring-1 ring-[#2f2461]/5">
-              <div className="divide-y divide-[#2f2461]/8">
+            <div className="h-96 overflow-y-auto rounded-2xl border border-pine/10 bg-white/60 ring-1 ring-pine/5">
+              <div className="divide-y divide-pine/8">
                 {sortedScores.slice(0, 50).map((s, idx) => {
                   const rankCls =
                     s.rank === "SSS+" ? "bg-[linear-gradient(135deg,#ffd95f_0%,#ff9de2_50%,#a78eff_100%)] text-white border-transparent" :
@@ -1793,7 +1794,7 @@ export default function MyScorePage() {
                     s.rank === "AAA"  ? "bg-purple-100 text-purple-700 border-purple-200/60" :
                     (s.rank?.startsWith("AA") ?? false) ? "bg-blue-100 text-blue-700 border-blue-200/60" :
                     (s.rank?.startsWith("A") ?? false)  ? "bg-sky-100 text-sky-600 border-sky-200/60" :
-                    "bg-[#2f2461]/5 text-[#2f2461]/55 border-[#2f2461]/15";
+                    "bg-pine/5 text-pine/55 border-pine/15";
                   const fcapCls =
                     (s.fcap?.startsWith("AP+") ?? false) ? "bg-[linear-gradient(135deg,#ffd95f_0%,#ff9de2_50%,#a78eff_100%)] text-white" :
                     (s.fcap?.startsWith("AP") ?? false)  ? "bg-[linear-gradient(135deg,#ffd95f_0%,#ffb830_100%)] text-[#5c3300]" :
@@ -1804,7 +1805,7 @@ export default function MyScorePage() {
                     (s.sync?.startsWith("FSD") ?? false) ? "bg-[linear-gradient(135deg,#ffd95f_0%,#40e0ff_100%)] text-[#0d3d5c]" :
                     (s.sync?.startsWith("FS+") ?? false) ? "bg-[linear-gradient(135deg,#40c8ff_0%,#a78eff_100%)] text-white" :
                     (s.sync?.startsWith("FS") ?? false)  ? "bg-sky-100 text-sky-700" :
-                    s.sync === "SYNC" ? "bg-[#2f2461]/8 text-[#2f2461]/50" :
+                    s.sync === "SYNC" ? "bg-pine/8 text-pine/50" :
                     null;
                   const typeIcon = chartTypeIcon(s.chartType);
                   return (
@@ -1813,17 +1814,17 @@ export default function MyScorePage() {
                         <div className={`inline-flex items-center justify-center rounded-lg border px-2 py-0.5 text-xs font-black ${rankCls}`}>
                           {s.rank ?? "-"}
                         </div>
-                        <div className="mt-1 text-[12px] font-black leading-none text-[#2f2461]">
+                        <div className="mt-1 text-[12px] font-black leading-none text-pine">
                           {typeof s.achievement === "number" ? `${s.achievement.toFixed(2)}%` : "-"}
                         </div>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-bold text-[#2f2461]" title={s.songName}>
+                        <div className="truncate text-sm font-bold text-pine" title={s.songName}>
                           {s.songName}
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                           <DifficultyChip difficulty={s.difficulty} className="px-2 py-0.5 text-[9px]" />
-                          <span className="text-[11px] font-semibold text-[#2f2461]/60">Lv {s.levelText ?? "-"}</span>
+                          <span className="text-[11px] font-semibold text-pine/60">Lv {s.levelText ?? "-"}</span>
                           {typeIcon && (
                             <Image src={typeIcon} alt={s.chartType} width={28} height={14} className="h-3.5 w-auto" />
                           )}
@@ -1865,7 +1866,7 @@ export default function MyScorePage() {
                       {bucket} CHARTS
                     </span>
                     <div className={`flex-1 border-t ${isNew ? "border-[#4f9cff]/20" : "border-[#ff67b9]/20"}`} />
-                    <span className="shrink-0 text-[11px] font-bold text-[#2f2461]/40">{cards.length} songs</span>
+                    <span className="shrink-0 text-[11px] font-bold text-pine/40">{cards.length} songs</span>
                   </div>
                   <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {cards.map((item, idx) => {
@@ -1881,14 +1882,14 @@ export default function MyScorePage() {
                         r.rank === "AAA"  ? "bg-purple-100 text-purple-700 border-purple-200/60" :
                         (r.rank?.startsWith("AA") ?? false) ? "bg-blue-100 text-blue-700 border-blue-200/60" :
                         (r.rank?.startsWith("A") ?? false)  ? "bg-sky-100 text-sky-600 border-sky-200/60" :
-                        "bg-[#2f2461]/5 text-[#2f2461]/55 border-[#2f2461]/15";
+                        "bg-pine/5 text-pine/55 border-pine/15";
                       return (
                         <div
                           key={`${item.bucket}-${r.songIdx ?? "no-idx"}-${r.songName}-${idx}`}
-                          className="rounded-2xl border border-[#2f2461]/10 bg-white/80 p-3 ring-1 ring-[#2f2461]/5"
+                          className="rounded-2xl border border-pine/10 bg-white/80 p-3 ring-1 ring-pine/5"
                         >
                           <div className="flex items-start gap-3">
-                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#2f2461]/10 bg-[#2f2461]/5 ring-1 ring-[#2f2461]/5">
+                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-pine/10 bg-pine/5 ring-1 ring-pine/5">
                               {r.resolvedCoverUrl ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -1898,7 +1899,7 @@ export default function MyScorePage() {
                                   loading="lazy"
                                 />
                               ) : (
-                                <div className="grid h-full w-full place-items-center text-[10px] font-black tracking-widest text-[#2f2461]/40">
+                                <div className="grid h-full w-full place-items-center text-[10px] font-black tracking-widest text-pine/40">
                                   DMMC
                                 </div>
                               )}
@@ -1908,17 +1909,17 @@ export default function MyScorePage() {
                             <div className="min-w-0 flex-1">
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/50">#{item.bucketRank}</div>
-                                  <div className="truncate text-sm font-black text-[#2f2461]" title={r.songName}>
+                                  <div className="text-[10px] font-bold tracking-widest text-pine/50">#{item.bucketRank}</div>
+                                  <div className="truncate text-sm font-black text-pine" title={r.songName}>
                                     {r.songName}
                                   </div>
-                                  <div className="mt-0.5 truncate text-[11px] font-semibold text-[#2f2461]/60">
+                                  <div className="mt-0.5 truncate text-[11px] font-semibold text-pine/60">
                                     {r.genre ?? "-"}
                                   </div>
                                 </div>
                                 <div className="text-right">
-                                  <div className="text-[10px] font-bold tracking-widest text-[#2f2461]/45">RATING</div>
-                                  <div className="text-lg font-black leading-none text-[#2f2461]">
+                                  <div className="text-[10px] font-bold tracking-widest text-pine/45">RATING</div>
+                                  <div className="text-lg font-black leading-none text-pine">
                                     {typeof r.finalRating === "number" ? r.finalRating : "-"}
                                   </div>
                                 </div>
@@ -1928,21 +1929,21 @@ export default function MyScorePage() {
                                 {typeIcon ? (
                                   <Image quality={100} src={typeIcon} alt={r.chartType} width={30} height={14} className="h-4 w-auto" />
                                 ) : (
-                                  <span className="rounded-full border border-[#2f2461]/20 bg-[#2f2461]/5 px-2 py-0.5 text-[10px] font-bold text-[#2f2461]/70">
+                                  <span className="rounded-full border border-pine/20 bg-pine/5 px-2 py-0.5 text-[10px] font-bold text-pine/70">
                                     {r.chartType}
                                   </span>
                                 )}
                                 <DifficultyChip difficulty={r.difficulty} className="px-2 py-0.5 text-[9px]" />
-                                <span className="rounded-full border border-[#2f2461]/15 bg-[#2f2461]/5 px-2 py-0.5 text-[10px] font-bold text-[#2f2461]/70">
+                                <span className="rounded-full border border-pine/15 bg-pine/5 px-2 py-0.5 text-[10px] font-bold text-pine/70">
                                   Lv {r.levelText ?? "-"}
                                 </span>
-                                <span className="rounded-full border border-[#2f2461]/15 bg-[#2f2461]/5 px-2 py-0.5 text-[10px] font-bold text-[#2f2461]/70">
+                                <span className="rounded-full border border-pine/15 bg-pine/5 px-2 py-0.5 text-[10px] font-bold text-pine/70">
                                   Const {formatInternalLevel(r.resolvedInternalLevel)}
                                 </span>
                               </div>
 
                               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                <span className="text-[12px] font-black text-[#2f2461]">
+                                <span className="text-[12px] font-black text-pine">
                                   {typeof r.achievement === "number" ? `${r.achievement.toFixed(2)}%` : "-"}
                                 </span>
                                 {r.rank && (
